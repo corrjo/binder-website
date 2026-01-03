@@ -1,0 +1,302 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Binder - Multi-Repo Workspaces for AI Agents">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="text-xl font-bold text-slate-900">Binder</a>
+      <div class="flex items-center gap-6">
+        <nav class="hidden sm:flex items-center gap-6 text-sm text-slate-600">
+          <a href="#scopes" class="hover:text-slate-900">Scopes</a>
+          <a href="#how-it-works" class="hover:text-slate-900">How It Works</a>
+          <a href="#quickstart" class="hover:text-slate-900">Quick Start</a>
+        </nav>
+        <a
+          href="https://github.com/corrjo/binder"
+          target="_blank"
+          rel="noopener"
+          class="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-slate-900"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+          </svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="py-20 sm:py-28">
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <h1 class="text-4xl sm:text-5xl font-bold text-slate-900 leading-tight mb-6">
+          Orchestrate multi-repo workspaces<br class="hidden sm:block" />
+          with scoped permissions for AI agents
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10">
+          Define your workspace topology once. Let AI understand where it can—and can't—make changes.
+        </p>
+
+        <!-- Install command -->
+        <div class="inline-flex items-center gap-3 bg-slate-900 text-slate-100 rounded-lg px-5 py-3 font-mono text-sm mb-6">
+          <span class="text-slate-400">$</span>
+          <code>npm install -g binder-cli</code>
+          <button
+            onclick="navigator.clipboard.writeText('npm install -g binder-cli')"
+            class="text-slate-400 hover:text-white transition-colors"
+            title="Copy to clipboard"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#quickstart" class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors">
+            Get Started
+          </a>
+          <a href="https://github.com/corrjo/binder" target="_blank" rel="noopener" class="px-6 py-3 border border-slate-300 text-slate-700 font-medium rounded-lg hover:border-slate-400 transition-colors">
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What is Binder -->
+    <section class="py-16 bg-slate-50">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-6">What is Binder?</h2>
+        <div class="prose prose-slate max-w-none">
+          <p class="text-lg text-slate-600 leading-relaxed">
+            <strong>Binder</strong> is a CLI tool for managing multi-repository workspaces with AI assistants.
+            When you work across multiple repos, AI doesn't know which ones you own vs. which you're just referencing.
+            Binder solves this by generating a <code class="text-sm bg-slate-200 px-1.5 py-0.5 rounded">CONTEXT_MAP.md</code> file
+            that gives AI agents a semantic map of your workspace with explicit permissions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scopes Section -->
+    <section id="scopes" class="py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-4">Three Scopes. Clear Boundaries.</h2>
+        <p class="text-slate-600 text-center mb-12 max-w-2xl mx-auto">
+          Binder uses three permission levels to tell AI exactly what it can do in each repository.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-6">
+          <!-- Owner -->
+          <div class="border-2 border-scope-owner/30 bg-scope-owner/5 rounded-xl p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-3 h-3 rounded-full bg-scope-owner"></span>
+              <h3 class="font-bold text-lg">OWNER</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-4">Your domain. Full authority.</p>
+            <ul class="text-sm text-slate-700 space-y-1">
+              <li>Full read/write access</li>
+              <li>Refactor freely</li>
+              <li>Make breaking changes</li>
+            </ul>
+          </div>
+
+          <!-- Platform -->
+          <div class="border-2 border-scope-platform/30 bg-scope-platform/5 rounded-xl p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-3 h-3 rounded-full bg-scope-platform"></span>
+              <h3 class="font-bold text-lg">PLATFORM</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-4">Guest contributor. Tread carefully.</p>
+            <ul class="text-sm text-slate-700 space-y-1">
+              <li>Limited write access</li>
+              <li>Follow existing patterns</li>
+              <li>Minimal changes only</li>
+            </ul>
+          </div>
+
+          <!-- Reference -->
+          <div class="border-2 border-scope-reference/30 bg-scope-reference/5 rounded-xl p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-3 h-3 rounded-full bg-scope-reference"></span>
+              <h3 class="font-bold text-lg">REFERENCE</h3>
+            </div>
+            <p class="text-sm text-slate-600 mb-4">Read-only. For context.</p>
+            <ul class="text-sm text-slate-700 space-y-1">
+              <li>No modifications</li>
+              <li>Read for understanding</li>
+              <li>Never suggest changes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-12">How It Works</h2>
+
+        <div class="space-y-12">
+          <!-- Step 1 -->
+          <div class="flex flex-col sm:flex-row gap-6">
+            <div class="sm:w-1/3">
+              <div class="text-sm font-medium text-blue-600 mb-1">Step 1</div>
+              <h3 class="text-xl font-bold mb-2">Define</h3>
+              <p class="text-slate-600">Create a <code class="text-sm bg-slate-200 px-1.5 py-0.5 rounded">binder.yaml</code> that maps your workspace topology.</p>
+            </div>
+            <div class="sm:w-2/3">
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-4 text-sm overflow-x-auto"><code>name: my-workspace
+
+repos:
+  - name: my-service
+    url: git@github.com:org/my-service.git
+    scope: owner
+
+  - name: shared-platform
+    url: git@github.com:org/platform.git
+    scope: platform
+
+  - name: legacy-api
+    url: git@github.com:org/legacy-api.git
+    scope: reference</code></pre>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex flex-col sm:flex-row gap-6">
+            <div class="sm:w-1/3">
+              <div class="text-sm font-medium text-blue-600 mb-1">Step 2</div>
+              <h3 class="text-xl font-bold mb-2">Pull</h3>
+              <p class="text-slate-600">Binder clones all repositories idempotently.</p>
+            </div>
+            <div class="sm:w-2/3">
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-4 text-sm overflow-x-auto"><code><span class="text-slate-400">$</span> binder pull
+<span class="text-green-400">✔</span> Cloned my-service (owner)
+<span class="text-green-400">✔</span> Cloned shared-platform (platform)
+<span class="text-green-400">✔</span> Cloned legacy-api (reference)</code></pre>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex flex-col sm:flex-row gap-6">
+            <div class="sm:w-1/3">
+              <div class="text-sm font-medium text-blue-600 mb-1">Step 3</div>
+              <h3 class="text-xl font-bold mb-2">Generate Context</h3>
+              <p class="text-slate-600">Generate <code class="text-sm bg-slate-200 px-1.5 py-0.5 rounded">CONTEXT_MAP.md</code> for your AI assistant.</p>
+            </div>
+            <div class="sm:w-2/3">
+              <pre class="bg-slate-900 text-slate-100 rounded-lg p-4 text-sm overflow-x-auto"><code><span class="text-slate-400">$</span> binder context
+<span class="text-green-400">✔</span> Generated CONTEXT_MAP.md</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEXT_MAP Preview -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-4">What AI Sees</h2>
+        <p class="text-slate-600 text-center mb-8 max-w-2xl mx-auto">
+          The generated <code class="text-sm bg-slate-200 px-1.5 py-0.5 rounded">CONTEXT_MAP.md</code> gives AI clear instructions about each repository.
+        </p>
+
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-6 text-sm overflow-x-auto font-mono">
+          <div class="text-slate-400 mb-4"># WORKSPACE TOPOLOGY & SCOPE DEFINITIONS</div>
+          <div class="mb-4">
+            <span class="text-slate-400">**Workspace:**</span> my-workspace
+          </div>
+          <div class="border-t border-slate-700 my-4"></div>
+          <div class="mb-4">
+            <span class="text-scope-owner">## SCOPE: OWNER (Full Authority)</span>
+            <div class="mt-2 text-slate-300">
+              - <code>my-service</code> at <code>./repos/my-service</code>
+            </div>
+            <div class="mt-2 text-slate-400 text-xs">
+              Permissions: Full read/write access. Refactor freely.
+            </div>
+          </div>
+          <div class="mb-4">
+            <span class="text-scope-platform">## SCOPE: PLATFORM (Restricted)</span>
+            <div class="mt-2 text-slate-300">
+              - <code>shared-platform</code> at <code>./repos/shared-platform</code>
+            </div>
+            <div class="mt-2 text-slate-400 text-xs">
+              Permissions: Limited write. Follow existing patterns only.
+            </div>
+          </div>
+          <div>
+            <span class="text-scope-reference">## SCOPE: REFERENCE (Read-Only)</span>
+            <div class="mt-2 text-slate-300">
+              - <code>legacy-api</code> at <code>./repos/legacy-api</code>
+            </div>
+            <div class="mt-2 text-slate-400 text-xs">
+              Permissions: Read-only. Do NOT modify.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start -->
+    <section id="quickstart" class="py-16 sm:py-20 bg-slate-50">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-8">Quick Start</h2>
+
+        <div class="max-w-2xl mx-auto">
+          <pre class="bg-slate-900 text-slate-100 rounded-xl p-6 text-sm overflow-x-auto"><code><span class="text-slate-400"># Install</span>
+npm install -g binder-cli
+
+<span class="text-slate-400"># Initialize workspace</span>
+binder init
+
+<span class="text-slate-400"># Edit binder.yaml to add your repos...</span>
+
+<span class="text-slate-400"># Clone everything</span>
+binder pull
+
+<span class="text-slate-400"># Generate AI context</span>
+binder context
+
+<span class="text-slate-400"># Check status anytime</span>
+binder status</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compatibility -->
+    <section class="py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Works With Your AI Tools</h2>
+        <p class="text-slate-600 mb-8 max-w-2xl mx-auto">
+          Binder generates markdown context that works with any AI tool that accepts system prompts or context files.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-600">
+          <span class="px-4 py-2 bg-slate-100 rounded-full">Cursor</span>
+          <span class="px-4 py-2 bg-slate-100 rounded-full">GitHub Copilot</span>
+          <span class="px-4 py-2 bg-slate-100 rounded-full">Claude Code</span>
+          <span class="px-4 py-2 bg-slate-100 rounded-full">Windsurf</span>
+          <span class="px-4 py-2 bg-slate-100 rounded-full">Cody</span>
+          <span class="px-4 py-2 bg-slate-100 rounded-full">Aider</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-sm text-slate-500">
+        MIT License
+      </div>
+      <div class="flex items-center gap-6 text-sm text-slate-600">
+        <a href="https://github.com/corrjo/binder" target="_blank" rel="noopener" class="hover:text-slate-900">GitHub</a>
+        <a href="https://www.npmjs.com/package/binder-cli" target="_blank" rel="noopener" class="hover:text-slate-900">npm</a>
+      </div>
+    </div>
+  </footer>
+</Layout>
